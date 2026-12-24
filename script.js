@@ -170,8 +170,7 @@
   });
 
   /* ---------- Copy donation address ---------- */
-  var copyBtn = document.getElementById("copy-address");
-  var addressEl = document.getElementById("donation-address");
+  var copyButtons = document.querySelectorAll(".copy-address");
   var copyStatus = document.getElementById("copy-status");
 
   function fallbackCopy(value) {
@@ -188,7 +187,9 @@
     return ok;
   }
 
-  copyBtn.addEventListener("click", async function () {
+  copyButtons.forEach(function (copyBtn) {
+   copyBtn.addEventListener("click", async function () {
+    var addressEl = document.getElementById(copyBtn.getAttribute("data-target"));
     var value = addressEl.textContent.trim();
     var ok = false;
     if (navigator.clipboard && window.isSecureContext) {
@@ -196,5 +197,6 @@
     }
     if (!ok) ok = fallbackCopy(value);
     copyStatus.textContent = ok ? "Address copied to clipboard." : "Could not copy automatically. Please select and copy the address manually.";
+   });
   });
 })();

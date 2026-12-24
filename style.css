@@ -204,3 +204,5 @@ textarea:focus, input[type="text"]:focus { outline: 3px solid #bfe8d6; border-co
   .hero-cta .btn { flex: 1 1 100%; }
   .form, .donate-box { padding: 16px; }
 }
+
+.network-gap { margin-top: 18px; }
