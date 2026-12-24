@@ -39,17 +39,16 @@ Then visit <http://localhost:8000>.
 
 ## Replace the donation wallet address
 
-The site currently shows the **placeholder** address `0xYOUR_WALLET_ADDRESS_HERE`. It is not a real wallet.
+The site shows the donation address `0x2A1Fb9d03eD46B582Db7DA891a7dFc5ac7397074`.
 
 1. Open `index.html`.
 2. Find this line inside the donation section:
 
    ```html
-   <code id="donation-address">0xYOUR_WALLET_ADDRESS_HERE</code>
+   <code id="donation-address">0x2A1Fb9d03eD46B582Db7DA891a7dFc5ac7397074</code>
    ```
 
-3. Replace `0xYOUR_WALLET_ADDRESS_HERE` with the charity's real wallet address.
-4. Remove or update the warning paragraph that begins with "⚠️ Placeholder address".
+3. Replace the address with the new wallet address.
 5. Save, commit and push. GitHub Pages updates automatically.
 
 ## Enable GitHub Pages
