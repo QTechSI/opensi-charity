@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="OpenSI Charity gives everyone free AI code and image generation. Donate with MetaMask to support our work.">
+  <title>OpenSI Charity – Free AI code and image generation, for everyone</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💚</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top">💚 OpenSI Charity</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#request">Request</a>
+        <a href="#donate">Donate</a>
+      </div>
+    </nav>
+    <div class="hero-text" id="top">
+      <span class="badge">A non-profit for free AI access</span>
+      <h1>OpenSI Charity</h1>
+      <p class="tagline">Free AI code and image generation, for everyone</p>
+      <p class="hero-sub">Send us a prompt for code or an image. We generate the result and give it back to you, completely free.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#request">Submit a prompt</a>
+        <a class="btn btn-outline" href="#donate">Donate with MetaMask</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="section">
+      <h2>Our mission</h2>
+      <p>
+        Powerful AI tools for writing code and creating images are often behind paywalls.
+        OpenSI Charity is a charitable initiative that makes them free to access for anyone:
+        students, hobbyists, small organisations and curious creators alike.
+      </p>
+      <div class="cards">
+        <div class="card"><div class="icon">💻</div><h3>Free code generation</h3><p>Describe what you want to build and receive working code, at no cost.</p></div>
+        <div class="card"><div class="icon">🎨</div><h3>Free image generation</h3><p>Describe the picture you imagine and receive a generated image, free of charge.</p></div>
+        <div class="card"><div class="icon">🤝</div><h3>Community funded</h3><p>Donations, including crypto donations through MetaMask, keep the service running.</p></div>
+      </div>
+      <p class="note">
+        <strong>How we generate:</strong> results are produced using models the charity is permitted to run,
+        such as open-weight models we host or official API access used under the provider's terms.
+      </p>
+    </section>
+
+    <section id="request" class="section section-alt">
+      <h2>Request free generation</h2>
+      <p>Choose what you need, write your prompt, and optionally leave a contact so we can send you the result.</p>
+
+      <form id="request-form" class="form" novalidate>
+        <fieldset class="choice">
+          <legend>What would you like?</legend>
+          <label class="radio"><input type="radio" name="type" value="Code" checked> <span>💻 Code</span></label>
+          <label class="radio"><input type="radio" name="type" value="Image"> <span>🎨 Image</span></label>
+        </fieldset>
+
+        <label for="prompt">Your prompt</label>
+        <textarea id="prompt" name="prompt" rows="5" maxlength="2000" required
+          placeholder="e.g. Write a Python function that sorts a list of names alphabetically"></textarea>
+
+        <label for="contact">Email or contact for delivery <span class="optional">(optional)</span></label>
+        <input id="contact" name="contact" type="text" maxlength="200" placeholder="you@example.com">
+
+        <button type="submit" class="btn btn-primary btn-block">Submit request</button>
+      </form>
+
+      <div id="confirmation" class="confirmation" role="status" aria-live="polite" hidden></div>
+
+      <div class="requests">
+        <div class="requests-head">
+          <h3>Your submitted requests</h3>
+          <button type="button" id="clear-requests" class="btn btn-small">Clear list</button>
+        </div>
+        <p class="small">These are stored only in this browser on this device.</p>
+        <ul id="request-list" class="request-list"></ul>
+        <p id="no-requests" class="empty">No requests yet.</p>
+      </div>
+    </section>
+
+    <section id="donate" class="section">
+      <h2>Support us with MetaMask</h2>
+      <p>Every donation helps pay for the computing power that keeps code and image generation free for everyone.</p>
+
+      <div class="donate-box">
+        <button type="button" id="connect-metamask" class="btn btn-metamask">🦊 Donate with MetaMask</button>
+        <div id="wallet-status" class="wallet-status" role="status" aria-live="polite"></div>
+
+        <div class="wallet-address">
+          <span class="wallet-label">Donation wallet address</span>
+          <div class="address-row">
+            <code id="donation-address">0xYOUR_WALLET_ADDRESS_HERE</code>
+            <button type="button" id="copy-address" class="btn btn-small">Copy</button>
+          </div>
+          <p class="placeholder-warning">⚠️ Placeholder address – this is not a real wallet. It must be replaced with the charity's own wallet address before accepting donations.</p>
+          <p id="copy-status" class="small" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>💚 OpenSI Charity</strong> – Free AI code and image generation, for everyone</p>
+    <p class="small">A non-profit initiative. Demo website.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
